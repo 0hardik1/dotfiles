@@ -3,6 +3,20 @@
 # ===============================================
 
 # ===============================================
+# REX: START IN ~/Development
+# ===============================================
+# Rex has no setting for the start folder. When a Rex pane opens in $HOME,
+# change to ~/Development. Only the first interactive shell of each pane does
+# this, so nested shells and `zsh -c` runs stay where they are. Panes that
+# open in a different folder (splits, `rex run -c DIR`) also stay there.
+# This block is above the instant prompt so the first prompt shows the
+# correct folder. `cd` prints nothing, so it is safe here.
+if [[ -n $REX_BLOCK && $_REX_START_DONE != $REX_BLOCK && -o interactive && -z $ZSH_EXECUTION_STRING ]]; then
+    export _REX_START_DONE=$REX_BLOCK
+    [[ $PWD == $HOME && -d $HOME/Development ]] && cd "$HOME/Development"
+fi
+
+# ===============================================
 # POWERLEVEL10K INSTANT PROMPT
 # ===============================================
 # Must stay near the top of ~/.zshrc. Anything that prints to stdout/stderr
